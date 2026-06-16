@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sairaj Yumnam | AIML @ REVA University</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #16161f;
+    --border: rgba(255,255,255,0.08);
+    --accent: #7c6ef5;
+    --accent2: #5dcaa5;
+    --text: #f0f0f5;
+    --muted: #8888a0;
+    --tag-bg: rgba(124,110,245,0.12);
+    --tag-color: #a99ef7;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 0.875rem;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 2.5rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -100px;
+    width: 600px; height: 600px;
+    background: radial-gradient(ellipse, rgba(124,110,245,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(ellipse, rgba(93,202,165,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 780px; position: relative; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.8rem; color: var(--accent2);
+    background: rgba(93,202,165,0.1);
+    border: 0.5px solid rgba(93,202,165,0.25);
+    padding: 6px 14px; border-radius: 100px;
+    margin-bottom: 1.5rem; font-weight: 500;
+  }
+  .hero-badge::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--accent2); border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    font-weight: 700; line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.25rem;
+  }
+  h1 .name-accent { color: var(--accent); }
+  .hero-sub {
+    font-size: 1.125rem; color: var(--muted);
+    max-width: 520px; margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 0.75rem 1.5rem; border-radius: 8px;
+    font-size: 0.9rem; font-weight: 500;
+    text-decoration: none; cursor: pointer;
+    transition: all 0.2s; border: none;
+  }
+  .btn-primary {
+    background: var(--accent); color: #fff;
+  }
+  .btn-primary:hover { background: #6b5ee0; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: var(--text);
+    border: 0.5px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* SECTIONS */
+  section { padding: 5rem 2.5rem; }
+  .section-inner { max-width: 900px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 600;
+    color: var(--accent); letter-spacing: 0.12em;
+    text-transform: uppercase; margin-bottom: 0.5rem;
+  }
+  h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    font-weight: 700; letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  .divider {
+    height: 0.5px; background: var(--border);
+    margin: 0; width: 100%;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3rem; align-items: start; margin-top: 3rem;
+  }
+  @media (max-width: 640px) { .about-grid { grid-template-columns: 1fr; } }
+  .about-text { color: var(--muted); font-size: 1rem; line-height: 1.9; }
+  .about-text strong { color: var(--text); font-weight: 500; }
+  .stat-list { display: flex; flex-direction: column; gap: 1rem; }
+  .stat-item {
+    background: var(--card);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .stat-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--tag-bg);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; color: var(--accent); flex-shrink: 0;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--muted); }
+  .stat-value { font-size: 0.9rem; font-weight: 500; color: var(--text); }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem; margin-top: 3rem;
+  }
+  .skill-card {
+    background: var(--card);
+    border: 0.5px solid var(--border);
+    border-radius: 12px; padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .skill-icon {
+    font-size: 1.5rem; margin-bottom: 0.75rem;
+    display: block;
+  }
+  .skill-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem;
+  }
+  .skill-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+
+  /* TAGS */
+  .tag-group { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+  .tag {
+    font-size: 0.78rem; padding: 4px 12px;
+    background: var(--tag-bg); color: var(--tag-color);
+    border-radius: 100px; border: 0.5px solid rgba(124,110,245,0.2);
+    font-weight: 500;
+  }
+  .tag.green {
+    background: rgba(93,202,165,0.1); color: #5dcaa5;
+    border-color: rgba(93,202,165,0.2);
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem; margin-top: 3rem;
+  }
+  .project-card {
+    background: var(--card);
+    border: 0.5px solid var(--border);
+    border-radius: 12px; padding: 1.5rem;
+    transition: border-color 0.2s;
+    display: flex; flex-direction: column;
+  }
+  .project-card:hover { border-color: rgba(124,110,245,0.4); }
+  .project-number {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2rem; font-weight: 700; color: rgba(124,110,245,0.2);
+    line-height: 1; margin-bottom: 1rem;
+  }
+  .project-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.05rem; font-weight: 600; margin-bottom: 0.5rem;
+  }
+  .project-desc { font-size: 0.85rem; color: var(--muted); flex: 1; margin-bottom: 1rem; }
+
+  /* CONTACT */
+  .contact-box {
+    background: var(--card);
+    border: 0.5px solid var(--border);
+    border-radius: 16px;
+    padding: 3rem; text-align: center;
+    margin-top: 3rem; position: relative; overflow: hidden;
+  }
+  .contact-box::before {
+    content: '';
+    position: absolute; top: -80px; left: 50%; transform: translateX(-50%);
+    width: 400px; height: 200px;
+    background: radial-gradient(ellipse, rgba(124,110,245,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .contact-email {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.5rem; font-weight: 600; color: var(--accent);
+    text-decoration: none; display: block; margin: 1rem 0;
+  }
+  .contact-email:hover { text-decoration: underline; }
+  .contact-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+  .social-links { display: flex; justify-content: center; gap: 1rem; margin-top: 1.5rem; }
+  .social-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--muted); text-decoration: none; font-size: 0.85rem;
+    padding: 8px 16px; border: 0.5px solid var(--border); border-radius: 8px;
+    transition: all 0.2s;
+  }
+  .social-link:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+
+  footer {
+    text-align: center; padding: 2rem;
+    color: var(--muted); font-size: 0.8rem;
+    border-top: 0.5px solid var(--border);
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.25rem; }
+    .hero { padding: 7rem 1.25rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">ST.</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-badge">Open to opportunities · 2025 batch</div>
+    <h1>Hi, I'm <span class="name-accent">Sairaj Yumnam</span> —<br>building with AI & code.</h1>
+    <p class="hero-sub">B.Tech in AI & Machine Learning at REVA University. I love turning ideas into intelligent systems, one line of code at a time.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View my work</a>
+      <a href="#contact" class="btn btn-outline">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <p class="section-label">About me</p>
+    <h2>The person behind the code</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a B.Tech student specializing in <strong>Artificial Intelligence & Machine Learning</strong> at REVA University. I'm passionate about exploring how AI can solve real-world problems — from smart automation to intelligent data systems.</p>
+        <br>
+        <p>Outside of lectures and labs, I thrive in collaborative environments. Whether it's leading a team project, presenting to an audience, or brainstorming solutions — I bring energy and clarity to every room I'm in.</p>
+        <br>
+        <p>I'm currently sharpening my skills in Python, C, and machine learning frameworks, always looking for projects that challenge and grow me.</p>
+      </div>
+      <div class="stat-list">
+        <div class="stat-item">
+          <div class="stat-icon">🎓</div>
+          <div>
+            <div class="stat-label">Degree</div>
+            <div class="stat-value">B.Tech — AI & Machine Learning</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">🏛️</div>
+          <div>
+            <div class="stat-label">University</div>
+            <div class="stat-value">REVA University, Bengaluru</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">💻</div>
+          <div>
+            <div class="stat-label">Languages</div>
+            <div class="stat-value">Python · C · and more</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">📍</div>
+          <div>
+            <div class="stat-label">Location</div>
+            <div class="stat-value">Karnataka, India</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <p class="section-label">What I bring</p>
+    <h2>Skills & strengths</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <span class="skill-icon">🐍</span>
+        <div class="skill-title">Python</div>
+        <div class="skill-desc">Data manipulation, scripting, and building ML pipelines. My go-to language for anything AI-related.</div>
+        <div class="tag-group">
+          <span class="tag">Core language</span>
+          <span class="tag">ML / Data</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">⚙️</span>
+        <div class="skill-title">C Programming</div>
+        <div class="skill-desc">Low-level fundamentals — memory management, algorithms, and systems thinking from the ground up.</div>
+        <div class="tag-group">
+          <span class="tag">Systems</span>
+          <span class="tag">Algorithms</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🤖</span>
+        <div class="skill-title">AI & Machine Learning</div>
+        <div class="skill-desc">Coursework in neural networks, supervised learning, model evaluation, and intelligent systems design.</div>
+        <div class="tag-group">
+          <span class="tag green">Specialization</span>
+          <span class="tag green">AIML</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🤝</span>
+        <div class="skill-title">Teamwork</div>
+        <div class="skill-desc">Collaborative by nature — experienced in academic group projects, hackathons, and cross-functional teams.</div>
+        <div class="tag-group">
+          <span class="tag">Soft skill</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🎤</span>
+        <div class="skill-title">Communication & Presentation</div>
+        <div class="skill-desc">Confident speaker and presenter — comfortable breaking down complex ideas to any audience.</div>
+        <div class="tag-group">
+          <span class="tag">Public speaking</span>
+          <span class="tag">Clarity</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🧭</span>
+        <div class="skill-title">Leadership</div>
+        <div class="skill-desc">Step up naturally in group settings — comfortable owning decisions and keeping teams aligned on goals.</div>
+        <div class="tag-group">
+          <span class="tag">Initiative</span>
+          <span class="tag">Vision</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <p class="section-label">What I've built</p>
+    <h2>Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-number">01</div>
+        <div class="project-title">ML Classification Model</div>
+        <div class="project-desc">Built a supervised learning model using Python to classify and predict outcomes from structured datasets — applied feature engineering and cross-validation.</div>
+        <div class="tag-group">
+          <span class="tag">Python</span>
+          <span class="tag green">Machine Learning</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-number">02</div>
+        <div class="project-title">Data Analysis Dashboard</div>
+        <div class="project-desc">Cleaned, analyzed, and visualized real-world datasets using pandas and matplotlib — surfacing key insights through charts and summary statistics.</div>
+        <div class="tag-group">
+          <span class="tag">Python</span>
+          <span class="tag">Data Viz</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-number">03</div>
+        <div class="project-title">C-based Algorithm Library</div>
+        <div class="project-desc">Implemented fundamental sorting and searching algorithms in C from scratch — a personal reference library for interview prep and systems practice.</div>
+        <div class="tag-group">
+          <span class="tag">C</span>
+          <span class="tag">Algorithms</span>
+        </div>
+      </div>
+    </div>
+    <p style="color: var(--muted); font-size: 0.85rem; margin-top: 1.5rem;">More projects coming soon as I continue building. ✨</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <p class="section-label">Let's connect</p>
+    <h2>Get in touch</h2>
+    <div class="contact-box">
+      <p style="font-size: 1.05rem; color: var(--muted); max-width: 420px; margin: 0 auto;">
+        Open to internships, collaborations, and interesting conversations about AI. Drop me a message!
+      </p>
+      <a href="mailto:sairajyumnam@example.com" class="contact-email">sairajyumnam@example.com</a>
+      <p class="contact-sub">Replace with your real email above.</p>
+      <a href="#home" class="btn btn-primary" style="margin: 0 auto;">Back to top ↑</a>
+      <div class="social-links">
+        <a href="#" class="social-link">🔗 LinkedIn</a>
+        <a href="https://github.com/SaiYumn" target="_blank" class="social-link">🐙 GitHub</a>
+        <a href="#" class="social-link">🐦 Twitter</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed & built for Sairaj Yumnam · REVA University · AIML 2025</p>
+</footer>
+
+</body>
+</html>
